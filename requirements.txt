@@ -1,0 +1,16 @@
+# Bộ thư viện đã kiểm chứng trên máy hiện tại (Windows, Python 3.14).
+# Lưu ý: bản pandas/matplotlib mới hơn có thể bị chính sách Application Control
+# của Windows chặn khi nạp, nên ghim đúng phiên bản dưới đây để tái lập (MT-04).
+pandas==3.0.2
+numpy==2.5.5
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.10.6
+plotly==7.2.0
+streamlit==1.68.0
+joblib==1.6.0
+
+# Tùy chọn: cài XGBoost thật. Nếu không cài, bước huấn luyện tự dùng
+# HistGradientBoostingClassifier để pipeline vẫn chạy.
+# xgboost>=2.0

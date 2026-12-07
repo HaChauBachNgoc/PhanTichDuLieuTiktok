@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-12-07T18:07:59",
+  "alpha": 0.05,
+  "sample_size": 200000,
+  "viral_rate": 0.0971,
+  "hypotheses": [
+    {
+      "code": "H1",
+      "content": "Video viral có tỷ lệ chia sẻ và tỷ lệ xem hết cao hơn video không viral.",
+      "method": "Mann-Whitney U; Spearman",
+      "p_value": 0.0,
+      "p_display": "<0,001",
+      "conclusion": "Bác bỏ H0 (p < 0,001)",
+      "interpretation": "Trung vị share_rate: viral 2.76% vs không viral 0.94%; completion_rate: 80.88% vs 56.54%.",
+      "tests": [
+        {
+          "name": "Mann-Whitney U: share_rate (viral vs không viral)",
+          "method": "Mann-Whitney U",
+          "statistic": 3174147412.0,
+          "p_value": 0.0,
+          "median_viral": 0.027626725441197097,
+          "median_non_viral": 0.009394572025052192
+        },
+        {
+          "name": "Mann-Whitney U: completion_rate (viral vs không viral)",
+          "method": "Mann-Whitney U",
+          "statistic": 2941393349.5,
+          "p_value": 0.0,
+          "median_viral": 0.80875,
+          "median_non_viral": 0.5653846153846154
+        },
+        {
+          "name": "Spearman: share_rate vs log(lượt xem)",
+          "method": "Spearman",
+          "statistic": 0.7038572628509814,
+          "p_value": 0.0
+        }
+      ]
+    },
+    {
+      "code": "H2",
+      "content": "Thời lượng video ảnh hưởng đến tỷ lệ xem hết và khả năng viral.",
+      "method": "Kruskal-Wallis; Chi-square",
+      "p_value": 0.0,
+      "p_display": "<0,001",
+      "conclusion": "Bác bỏ H0 (p < 0,001)",
+      "interpretation": "Trung vị completion_rate theo nhóm thời lượng: <15s: 66.83%, 15-30s: 63.56%, 30-60s: 57.48%, >60s: 44.63%.",
+      "tests": [
+        {
+          "name": "Kruskal-Wallis: completion_rate theo nhóm thời lượng",
+          "method": "Kruskal-Wallis",
+          "statistic": 20617.58217298054,
+          "p_value": 0.0
+        },
+        {
+          "name": "Chi-square: nhóm thời lượng × is_viral",
+          "method": "Chi-square",
+          "statistic": 7.304610531392312,
+          "p_value": 0.06279719903986236,
+          "dof": 3,
+          "cramers_v": 0.0060434305371172715
+        },
+        {
+          "name": "Spearman: duration_sec vs completion_rate",
+          "method": "Spearman",
+          "statistic": -0.3220320324352572,
+          "p_value": 0.0
+        }
+      ]
+    },
+    {
+      "code": "H3",
+      "content": "Việc sử dụng nhạc đang trending liên quan đến khả năng viral.",
+      "method": "Chi-square",
+      "p_value": 6.5727497196220485e-84,
+      "p_display": "<0,001",
+      "conclusion": "Bác bỏ H0 (p < 0,001)",
+      "interpretation": "Tỷ lệ viral khi dùng nhạc trending: 11.39% vs không dùng: 8.72%.",
+      "tests": [
+        {
+          "name": "Chi-square: music_is_trending × is_viral",
+          "method": "Chi-square",
+          "statistic": 376.6801771258457,
+          "p_value": 6.5727497196220485e-84,
+          "dof": 1,
+          "cramers_v": 0.043398166846414475
+        }
+      ]
+    },
+    {
+      "code": "H4",
+      "content": "Giờ đăng và việc đăng vào cuối tuần liên quan đến hiệu suất lan truyền.",
+      "method": "Mann-Whitney U; Kruskal-Wallis",
+      "p_value": 0.3233236070759972,
+      "p_display": "0,323",
+      "conclusion": "Chưa đủ bằng chứng bác bỏ H0",
+      "interpretation": "Trung vị lượt xem cuối tuần: 3,583 vs ngày thường: 3,586.",
+      "tests": [
+        {
+          "name": "Mann-Whitney U: log(lượt xem) cuối tuần vs ngày thường",
+          "method": "Mann-Whitney U",
+          "statistic": 4083416457.5,
+          "p_value": 0.8216188200115977
+        },
+        {
+          "name": "Kruskal-Wallis: log(lượt xem) theo giờ đăng",
+          "method": "Kruskal-Wallis",
+          "statistic": 25.534593140900313,
+          "p_value": 0.3233236070759972
+        },
+        {
+          "name": "Chi-square: cuối tuần × is_viral",
+          "method": "Chi-square",
+          "statistic": 0.1506305661668672,
+          "p_value": 0.6979334935970997,
+          "dof": 1,
+          "cramers_v": 0.0008678437825060084
+        }
+      ]
+    }
+  ]
+}

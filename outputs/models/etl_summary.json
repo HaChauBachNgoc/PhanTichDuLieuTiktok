@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-07T18:07:51",
+  "input_rows": 200800,
+  "output_rows": 200000,
+  "duplicates_removed": 400,
+  "invalid_removed": 400,
+  "missing_filled": {
+    "likes": 407,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "hashtag_count": 581,
+    "music_is_trending": 565,
+    "author_followers": 0,
+    "avg_watch_time": 763
+  },
+  "winsor_bounds_counts": {
+    "views": {
+      "p01": 117.0,
+      "p99": 118593.89000000083
+    },
+    "likes": {
+      "p01": 3.0,
+      "p99": 22824.030000000028
+    },
+    "comments": {
+      "p01": 0.0,
+      "p99": 1317.0
+    },
+    "shares": {
+      "p01": 0.0,
+      "p99": 4185.0
+    },
+    "saves": {
+      "p01": 0.0,
+      "p99": 2790.0100000000093
+    }
+  },
+  "viral_definition": {
+    "views_quantile": 0.9,
+    "views_threshold": 24980,
+    "engagement_quantile": 0.5,
+    "engagement_threshold": 0.141665,
+    "combine": "and"
+  },
+  "viral_rate": 0.0971,
+  "category_counts": {
+    "Giải trí": 36015,
+    "Hài hước": 31926,
+    "Âm nhạc": 30010,
+    "Ẩm thực": 28161,
+    "Giáo dục": 21912,
+    "Thể thao": 19957,
+    "Thời trang": 17920,
+    "Du lịch": 14099
+  },
+  "duration_group_counts": {
+    "<15s": 15897,
+    "15-30s": 73397,
+    "30-60s": 80367,
+    ">60s": 30339
+  },
+  "runtime_seconds": 1.37,
+  "output": "data\\curated\\fact_tiktok_videos.parquet"
+}

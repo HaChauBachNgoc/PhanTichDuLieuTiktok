@@ -1,0 +1,26 @@
+{
+  "source": "generated:200000 dòng, seed=42",
+  "output": "data\\raw\\tiktok_raw.parquet",
+  "rows": 200800,
+  "n_columns": 14,
+  "columns": [
+    "video_id",
+    "author_id",
+    "author_followers",
+    "create_time",
+    "category",
+    "duration_sec",
+    "music_is_trending",
+    "hashtag_count",
+    "avg_watch_time",
+    "views",
+    "likes",
+    "comments",
+    "shares",
+    "saves"
+  ],
+  "null_create_time": 400,
+  "file_size_mb": 9.61,
+  "runtime_seconds": 1.42,
+  "generated_at": "2026-12-07T18:07:49"
+}

@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-12-07T18:08:48",
+  "random_state": 42,
+  "decision_threshold": 0.5,
+  "dataset": {
+    "rows": 200000,
+    "positive_rate": 0.0971,
+    "train_rows": 160000,
+    "test_rows": 40000
+  },
+  "viral_definition": {
+    "views_quantile": 0.9,
+    "views_threshold": 24980,
+    "engagement_quantile": 0.5,
+    "engagement_threshold": 0.141665,
+    "combine": "and"
+  },
+  "features": {
+    "numeric": [
+      "duration_sec",
+      "author_followers",
+      "hashtag_count",
+      "avg_watch_time",
+      "completion_rate",
+      "share_rate",
+      "save_rate",
+      "comment_rate",
+      "post_hour",
+      "day_of_week",
+      "is_weekend",
+      "music_is_trending"
+    ],
+    "categorical": [
+      "category",
+      "duration_group"
+    ],
+    "excluded": [
+      "views",
+      "weighted_engagement_rate"
+    ],
+    "exclusion_reason": "Loại khỏi X để tránh rò rỉ nhãn (BR-04)."
+  },
+  "models": [
+    {
+      "name": "Logistic Regression",
+      "short_name": "Logistic",
+      "roc_auc": 0.9356,
+      "f1": 0.5359,
+      "precision": 0.3926,
+      "recall": 0.8435,
+      "selected": false
+    },
+    {
+      "name": "Random Forest",
+      "short_name": "Random Forest",
+      "roc_auc": 0.9769,
+      "f1": 0.6947,
+      "precision": 0.553,
+      "recall": 0.9338,
+      "selected": false
+    },
+    {
+      "name": "HistGradientBoosting (dự phòng XGBoost)",
+      "short_name": "HistGB",
+      "roc_auc": 0.98,
+      "f1": 0.6847,
+      "precision": 0.5375,
+      "recall": 0.9431,
+      "selected": true
+    }
+  ],
+  "best_model": "HistGradientBoosting (dự phòng XGBoost)",
+  "feature_importance": [
+    {
+      "feature": "author_followers",
+      "importance": 0.5661
+    },
+    {
+      "feature": "share_rate",
+      "importance": 0.2896
+    },
+    {
+      "feature": "save_rate",
+      "importance": 0.0837
+    },
+    {
+      "feature": "comment_rate",
+      "importance": 0.0565
+    },
+    {
+      "feature": "completion_rate",
+      "importance": 0.0015
+    },
+    {
+      "feature": "category",
+      "importance": 0.0014
+    },
+    {
+      "feature": "avg_watch_time",
+      "importance": 0.0011
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.0001
+    },
+    {
+      "feature": "music_is_trending",
+      "importance": 0.0001
+    }
+  ],
+  "model_file": "outputs\\models\\viral_predictor.pkl",
+  "figure": "outputs\\figures\\model_comparison_importance.png",
+  "runtime_seconds": 44.81
+}
